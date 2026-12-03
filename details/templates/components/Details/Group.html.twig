@@ -1,0 +1,4 @@
+{# @block content Up to three `<twig:Details>` components; KERN-UX limits a group to three #}
+<div class="kern-details-group {{ attributes.render('class') }}" {{ attributes }}>
+    {%- block content %}{% endblock -%}
+</div>

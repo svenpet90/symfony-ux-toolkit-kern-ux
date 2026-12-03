@@ -1,6 +1,12 @@
-{# @prop as 'h4' The HTML tag to render. Defaults to `h4` #}
+{# @prop as The HTML tag to render. Defaults to `p` #}
 {# @block content The title text of the alert #}
-{%- props as = 'span' -%}
+{#
+   KERN-UX 2.9: an alert whose title has no following content is not a section
+   heading, so it is marked up as a paragraph — not as a heading element and not
+   with `role="heading"`. Pass `as="h2"` (matching the surrounding document
+   outline) only when the title structures a following `<twig:Alert:Description>`.
+#}
+{%- props as = 'p' -%}
 
 <{{ as }} class="kern-title {{ attributes.render('class') }}" {{ attributes }}>
 {%- block content %}{% endblock -%}
