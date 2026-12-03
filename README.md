@@ -1,5 +1,3 @@
-> Note: The package is in progress. It tracks KERN-UX 2.9; components may still be added and bugs might happen.
-
 # Component kit based on KERN-UX 2.9 for Symfony Toolkit
 
 ## Requirements
