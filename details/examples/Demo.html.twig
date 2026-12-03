@@ -5,6 +5,12 @@
     </p>
 </twig:Details>
 
-<twig:Details title="Hilfetext zur Pflichtangabe" open="true">
-    <p class="kern-body">Die Steuernummer finden Sie oben rechts auf Ihrem letzten Steuerbescheid.</p>
-</twig:Details>
+{# KERN-UX allows at most three Details per group; use further groups beyond that. #}
+<twig:Details:Group>
+    <twig:Details title="Benötigte Unterlagen für den Antrag">
+        <p class="kern-body">Halten Sie die erforderlichen Nachweise bereit.</p>
+    </twig:Details>
+    <twig:Details title="Informationen zur Bearbeitungsdauer" open="true">
+        <p class="kern-body">Nach Eingang aller Unterlagen beginnt die Bearbeitung.</p>
+    </twig:Details>
+</twig:Details:Group>

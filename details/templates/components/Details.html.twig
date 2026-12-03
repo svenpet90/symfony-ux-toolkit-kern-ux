@@ -5,7 +5,7 @@
 
 <details class="kern-details {{ attributes.render('class') }}"{% if open %} open{% endif %} {{ attributes }}>
     <summary class="kern-details__header">
-        <span class="kern-label">{{ title }}</span>
+        <span class="kern-title kern-title--small">{{ title }}</span>
     </summary>
     <div class="kern-details__body">
         {%- block content %}{% endblock -%}

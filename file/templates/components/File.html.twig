@@ -4,7 +4,8 @@
 {# @prop hint Optional guidance text shown above the input (e.g. allowed formats) #}
 {# @prop error Optional error message; when set the field renders in its error state #}
 {# @prop optional Optional suffix appended to the label, e.g. `- Optional` #}
-{%- props label = null, name = null, id = null, hint = null, error = null, optional = null -%}
+{# @prop width '2'|'4'|'5'|'10'|'20'|'30' Optional max-width modifier for the control, in KERN width steps #}
+{%- props label = null, name = null, id = null, hint = null, error = null, optional = null, width = null -%}
 {%- set id = id ?? name -%}
 {%- set describedby = [hint ? id ~ '-hint' : '', error ? id ~ '-error' : '']|filter(v => v)|join(' ') -%}
 
@@ -12,7 +13,7 @@
     <label class="kern-label" for="{{ id }}">{{ label }}{% if optional %} <span class="kern-label__optional">{{ optional }}</span>{% endif %}</label>
     {%- if hint %}<div class="kern-hint" id="{{ id }}-hint">{{ hint }}</div>{% endif -%}
     <input
-        class="kern-form-input__input{% if error %} kern-form-input__input--error{% endif %}"
+        class="kern-form-input__input{% if error %} kern-form-input__input--error{% endif %}{% if width %} kern-form-input__input--width-{{ width }}{% endif %}"
         id="{{ id }}"
         {%- if name %} name="{{ name }}"{% endif %}
         type="file"

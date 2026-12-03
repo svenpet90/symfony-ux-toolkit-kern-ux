@@ -197,7 +197,7 @@ final class ComponentRenderTest extends KernelTestCase
         self::assertStringContainsString('<details class="kern-details', $html);
         self::assertStringContainsString(' open', $html);
         self::assertMatchesRegularExpression(
-            '#<summary class="kern-details__header">\s*<span class="kern-label">Details zur Frist</span>\s*</summary>#',
+            '#<summary class="kern-details__header">\s*<span class="kern-title kern-title--small">Details zur Frist</span>\s*</summary>#',
             $html,
         );
         self::assertStringContainsString('<div class="kern-details__body">', $html);
@@ -208,6 +208,83 @@ final class ComponentRenderTest extends KernelTestCase
         $html = $this->render('<twig:Details title="Hilfetext">Inhalt</twig:Details>');
 
         self::assertStringNotContainsString(' open', $html);
+    }
+
+    public function testDetailsSummaryUsesTitleClass(): void
+    {
+        // KERN styles .kern-title inside kern-details__header; .kern-label is not
+        // referenced by the details CSS at all.
+        $html = $this->render('<twig:Details title="Frist">Inhalt</twig:Details>');
+
+        self::assertStringContainsString('<span class="kern-title kern-title--small">Frist</span>', $html);
+        self::assertStringNotContainsString('kern-label', $html);
+    }
+
+    public function testDetailsGroupRenders(): void
+    {
+        // kern-details-group was added in KERN-UX 2.9.
+        $html = $this->render('<twig:Details:Group><twig:Details title="A">1</twig:Details></twig:Details:Group>');
+
+        self::assertStringContainsString('<div class="kern-details-group', $html);
+        self::assertStringContainsString('<details class="kern-details', $html);
+    }
+
+    public function testAlertTitleDefaultsToParagraph(): void
+    {
+        // KERN-UX 2.9: an alert title without following content is not a heading
+        // (BITV 9.1.3.1a), so it must not render a heading element or role.
+        $html = $this->render('<twig:Alert:Title>Hinweis</twig:Alert:Title>');
+
+        self::assertStringContainsString('<p class="kern-title', $html);
+        self::assertStringNotContainsString('role="heading"', $html);
+    }
+
+    public function testAlertTitleStillAllowsAHeadingWhenItStructuresContent(): void
+    {
+        $html = $this->render('<twig:Alert:Title as="h2">Hinweis</twig:Alert:Title>');
+
+        self::assertStringContainsString('<h2 class="kern-title', $html);
+    }
+
+    #[DataProvider('inputWidths')]
+    public function testInputRendersWidthModifierOnTheControl(string $width): void
+    {
+        // KERN-UX 2.9 added 5/10/20/30 next to the existing 2 and 4. The modifier
+        // belongs on the control, not on the surrounding kern-form-input wrapper.
+        $html = $this->render(sprintf('<twig:Text label="L" name="n" width="%s" />', $width));
+
+        self::assertStringContainsString(
+            sprintf('class="kern-form-input__input kern-form-input__input--width-%s"', $width),
+            $html,
+        );
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function inputWidths(): array
+    {
+        return array_combine(
+            $widths = ['2', '4', '5', '10', '20', '30'],
+            array_map(static fn (string $w): array => [$w], $widths),
+        );
+    }
+
+    public function testInputWidthCombinesWithErrorState(): void
+    {
+        $html = $this->render('<twig:Text label="L" name="n" error="e" width="5" />');
+
+        self::assertStringContainsString(
+            'kern-form-input__input kern-form-input__input--error kern-form-input__input--width-5',
+            $html,
+        );
+    }
+
+    public function testTextareaSupportsWidthModifier(): void
+    {
+        $html = $this->render('<twig:Textarea label="L" name="n" width="20" />');
+
+        self::assertStringContainsString('kern-form-input__input--width-20', $html);
     }
 
     private function render(string $template): string
