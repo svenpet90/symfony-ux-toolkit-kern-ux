@@ -2,7 +2,10 @@
 {# @prop size 'x-small'|'small'|'large'|'x-large' The button size. Defaults to normal size #}
 {# @prop as 'button' The HTML tag to render. Defaults to `button` #}
 {# @prop disabled boolean Whether the button is disabled. Defaults to false #}
-{%- props variant = 'primary', size = '', as = 'button', disabled = false -%}
+{# @prop icon The optional KERN icon name rendered before the label #}
+{# @prop srOnly boolean Render the label for screen readers only, making it an icon-only button. Needs `icon` #}
+{# @prop srOnlyMobile boolean Render the label for screen readers only below the `sm` breakpoint. Needs `icon` #}
+{%- props variant = 'primary', size = '', as = 'button', disabled = false, icon = null, srOnly = false, srOnlyMobile = false -%}
 
 {%- set style = html_cva(
     base: 'kern-btn',
@@ -21,13 +24,32 @@
     },
 ) -%}
 
+{#
+   KERN-UX 2.10.1 narrowed its icon-only rule to
+   `:has(.kern-sr-only):not(:has(.kern-label:not(.kern-sr-only)))`, so the
+   screen-reader class has to sit on the label itself. A `.kern-sr-only`
+   nested inside a visible label no longer makes an icon-only button.
+#}
+{%- set labelStyle = html_cva(
+    base: 'kern-label',
+    variants: {
+        srOnly: {
+            true: 'kern-sr-only',
+        },
+        srOnlyMobile: {
+            true: 'kern-sr-only-mobile',
+        },
+    },
+) -%}
+
 <{{ as }}
 class="{{ style.apply({variant, size}, attributes.render('class')) }}{% if as == 'a' and disabled %} disabled{% endif %}"
 {% if as == 'a' %}role="button"{% endif %}
     {% if as == 'a' and disabled %}aria-disabled="true"{% elseif disabled %}disabled{% endif %}
     {{ attributes }}
 >
-<span class="kern-label">
+{%- if icon %}<span class="kern-icon kern-icon--{{ icon }}" aria-hidden="true"></span>{% endif -%}
+<span class="{{ labelStyle.apply({srOnly, srOnlyMobile}) }}">
     {%- block content %}{% endblock -%}
 </span>
 </{{ as }}>
