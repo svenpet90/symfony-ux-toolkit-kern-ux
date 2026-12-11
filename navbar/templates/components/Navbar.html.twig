@@ -1,0 +1,23 @@
+{# @prop label The accessible name of the navigation, e.g. `Hauptnavigation`. Required: KERN asks for a distinct label on every navigation of a page #}
+{# @prop vertical boolean Stack the entries vertically, e.g. in a sidebar. Defaults to false #}
+{# @prop verticalIconSpace boolean In a vertical navbar where only some entries have an icon, indent the others so all labels line up. Defaults to false #}
+{# @block content A set of `<twig:Navbar:Item>` components #}
+{%- props label, vertical = false, verticalIconSpace = false -%}
+
+{%- set style = html_cva(
+    base: 'kern-navbar',
+    variants: {
+        vertical: {
+            true: 'kern-navbar--vertical',
+        },
+        verticalIconSpace: {
+            true: 'kern-navbar--vertical-icon-space',
+        },
+    },
+) -%}
+
+<nav aria-label="{{ label }}" {{ attributes.without('class') }}>
+    <ul class="{{ style.apply({vertical, verticalIconSpace}, attributes.render('class')) }}">
+        {%- block content %}{% endblock -%}
+    </ul>
+</nav>

@@ -1,0 +1,7 @@
+{# @prop borderBottom boolean Draw the divider below the header. Defaults to false, e.g. for a `<twig:Kopfzeile>` directly above #}
+{# @block content The header layout, arranged with KERN utility classes — KERN defines no `kern-header__*` slots #}
+{%- props borderBottom = false -%}
+
+<header class="kern-header{% if borderBottom %} kern-header--border-bottom{% endif %} {{ attributes.render('class') }}" {{ attributes }}>
+    {%- block content %}{% endblock -%}
+</header>

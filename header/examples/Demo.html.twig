@@ -1,0 +1,17 @@
+{# The "Minimal" layout from KERN-UX: brand, navigation and actions in one row. #}
+<twig:Header borderBottom="true">
+    <div class="kern-container">
+        <div class="kern-flex kern-flex-row kern-gap-md">
+            <div class="kern-flex kern-align-items-center">
+                <a href="/"><img src="/logo.svg" alt="Startseite"></a>
+            </div>
+            <div class="kern-flex kern-gap-md kern-flex-auto kern-justify-content-between">
+                <twig:Navbar label="Hauptnavigation">
+                    <twig:Navbar:Item href="/dienstleistungen" current="true">Dienstleistungen</twig:Navbar:Item>
+                    <twig:Navbar:Item href="/standorte">Standorte</twig:Navbar:Item>
+                </twig:Navbar>
+                <twig:Button variant="secondary" icon="account-circle">Anmelden</twig:Button>
+            </div>
+        </div>
+    </div>
+</twig:Header>

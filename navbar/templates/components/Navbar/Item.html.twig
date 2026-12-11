@@ -1,0 +1,12 @@
+{# @prop href The link target #}
+{# @prop current boolean Mark the entry as the current page; also sets `aria-current="page"`. Defaults to false #}
+{# @prop icon The optional KERN icon name rendered before the label #}
+{# @block content The link label #}
+{%- props href, current = false, icon = null -%}
+
+<li class="kern-navbar__item">
+    <a class="kern-navbar__link{% if current %} kern-navbar__link--current{% endif %} {{ attributes.render('class') }}" href="{{ href }}"{% if current %} aria-current="page"{% endif %} {{ attributes }}>
+        {%- if icon %}<span class="kern-icon kern-icon--{{ icon }}" aria-hidden="true"></span>{% endif -%}
+        <span class="kern-label">{%- block content %}{% endblock -%}</span>
+    </a>
+</li>
