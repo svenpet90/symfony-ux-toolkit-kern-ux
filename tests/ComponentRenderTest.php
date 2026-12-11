@@ -70,6 +70,42 @@ final class ComponentRenderTest extends KernelTestCase
         self::assertStringContainsString('<h1 class="kern-heading-x-large"', $html);
     }
 
+    public function testButtonRendersIconAsSiblingOfTheLabel(): void
+    {
+        // KERN expects icon and label side by side, not the icon inside the label.
+        $html = $this->render('<twig:Button variant="secondary" icon="edit">Bearbeiten</twig:Button>');
+
+        self::assertStringContainsString(
+            '<span class="kern-icon kern-icon--edit" aria-hidden="true"></span><span class="kern-label">Bearbeiten</span>',
+            $html,
+        );
+    }
+
+    public function testIconOnlyButtonPutsScreenReaderClassOnTheLabel(): void
+    {
+        // KERN-UX 2.10.1 only treats a button as icon-only when no .kern-label
+        // outside .kern-sr-only remains, so the class must sit on the label itself.
+        $html = $this->render('<twig:Button size="x-small" icon="content-copy" srOnly="true">Kopieren</twig:Button>');
+
+        self::assertStringContainsString('<span class="kern-label kern-sr-only">Kopieren</span>', $html);
+        self::assertDoesNotMatchRegularExpression('#class="kern-label"[^>]*>[^<]*<span class="kern-sr-only#', $html);
+    }
+
+    public function testIconOnlyOnMobileUsesTheMobileScreenReaderClass(): void
+    {
+        $html = $this->render('<twig:Button icon="content-copy" srOnlyMobile="true">Kopieren</twig:Button>');
+
+        self::assertStringContainsString('<span class="kern-label kern-sr-only-mobile">Kopieren</span>', $html);
+    }
+
+    public function testButtonWithoutIconKeepsItsPreviousMarkup(): void
+    {
+        $html = $this->render('<twig:Button>Klick</twig:Button>');
+
+        self::assertStringNotContainsString('kern-icon', $html);
+        self::assertStringContainsString('<span class="kern-label">Klick</span>', $html);
+    }
+
     public function testBadgeRendersVariantAndIcon(): void
     {
         $html = $this->render('<twig:Badge variant="info" icon="info">Info</twig:Badge>');

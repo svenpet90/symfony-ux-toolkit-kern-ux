@@ -1,4 +1,4 @@
-# Component kit based on KERN-UX 2.9 for Symfony Toolkit
+# Component kit based on KERN-UX 2.10 for Symfony Toolkit
 
 ## Requirements
 
@@ -52,5 +52,6 @@ For component usage examples, see every components' examples folder.
 
 These KERN-UX components are marked "in Bearbeitung" (under development) upstream or are not published as open source, so they are intentionally not part of this kit yet:
 
-- **Tabs**, **Header**, **Notification Banner**, **Search** — under development in KERN-UX 2.9.
+- **Tabs**, **Notification Banner**, **Search** — under development in KERN-UX 2.10.
+- **Header**, **Navbar**, **Offcanvas**, **Menubar** — published in KERN-UX 2.10, not ported to this kit yet.
 - **Bildwortmarke** — a sovereign emblem that KERN does not publish under an open-source license or as source code.
