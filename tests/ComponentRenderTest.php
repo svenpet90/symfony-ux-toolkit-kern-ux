@@ -106,6 +106,71 @@ final class ComponentRenderTest extends KernelTestCase
         self::assertStringContainsString('<span class="kern-label">Klick</span>', $html);
     }
 
+    public function testNavbarWrapsTheListInALabelledNavigation(): void
+    {
+        // KERN puts the list inside a <nav> whose label tells navigations apart.
+        $html = $this->render('<twig:Navbar label="Hauptnavigation"><twig:Navbar:Item href="/a">A</twig:Navbar:Item></twig:Navbar>');
+
+        self::assertMatchesRegularExpression('#<nav aria-label="Hauptnavigation"\\s*>\\s*<ul class="kern-navbar"#', $html);
+    }
+
+    public function testNavbarRendersVerticalModifiers(): void
+    {
+        $html = $this->render('<twig:Navbar label="Seite" vertical="true" verticalIconSpace="true"><twig:Navbar:Item href="/a">A</twig:Navbar:Item></twig:Navbar>');
+
+        self::assertStringContainsString('class="kern-navbar kern-navbar--vertical kern-navbar--vertical-icon-space"', $html);
+    }
+
+    public function testCurrentNavbarItemIsMarkedVisuallyAndForAssistiveTechnology(): void
+    {
+        // Both at once, so the current page is never marked for sighted users only.
+        $html = $this->render('<twig:Navbar:Item href="/a" current="true">A</twig:Navbar:Item>');
+
+        self::assertStringContainsString('kern-navbar__link--current', $html);
+        self::assertStringContainsString('aria-current="page"', $html);
+    }
+
+    public function testNavbarItemIsNotCurrentByDefault(): void
+    {
+        $html = $this->render('<twig:Navbar:Item href="/a">A</twig:Navbar:Item>');
+
+        self::assertStringNotContainsString('kern-navbar__link--current', $html);
+        self::assertStringNotContainsString('aria-current', $html);
+    }
+
+    public function testNavbarItemRendersIconBeforeTheLabel(): void
+    {
+        $html = $this->render('<twig:Navbar:Item href="/a" icon="calendar-today">Termin</twig:Navbar:Item>');
+
+        self::assertStringContainsString(
+            '<span class="kern-icon kern-icon--calendar-today" aria-hidden="true"></span><span class="kern-label">Termin</span>',
+            $html,
+        );
+    }
+
+    public function testNavbarPutsExtraAttributesOnTheNavigation(): void
+    {
+        // An id or aria-labelledby belongs to the landmark; the class modifies the list.
+        $html = $this->render('<twig:Navbar label="Haupt" id="main-nav" class="site-nav"><twig:Navbar:Item href="/a">A</twig:Navbar:Item></twig:Navbar>');
+
+        self::assertMatchesRegularExpression('#<nav aria-label="Haupt"\\s+id="main-nav"\\s*>#', $html);
+        self::assertStringContainsString('<ul class="kern-navbar site-nav">', $html);
+    }
+
+    public function testHeaderDrawsTheDividerWhenAsked(): void
+    {
+        $html = $this->render('<twig:Header borderBottom="true">X</twig:Header>');
+
+        self::assertStringContainsString('<header class="kern-header kern-header--border-bottom', $html);
+    }
+
+    public function testHeaderHasNoDividerByDefault(): void
+    {
+        $html = $this->render('<twig:Header>X</twig:Header>');
+
+        self::assertStringNotContainsString('kern-header--border-bottom', $html);
+    }
+
     public function testBadgeRendersVariantAndIcon(): void
     {
         $html = $this->render('<twig:Badge variant="info" icon="info">Info</twig:Badge>');

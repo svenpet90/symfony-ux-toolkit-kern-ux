@@ -1,0 +1,11 @@
+<twig:Navbar label="Hauptnavigation">
+    <twig:Navbar:Item href="/dienstleistungen" current="true">Dienstleistungen</twig:Navbar:Item>
+    <twig:Navbar:Item href="/standorte">Standorte</twig:Navbar:Item>
+    <twig:Navbar:Item href="/kontakt">Kontakt</twig:Navbar:Item>
+</twig:Navbar>
+
+{# Every navigation on a page needs its own label. #}
+<twig:Navbar label="Seitennavigation" vertical="true" verticalIconSpace="true">
+    <twig:Navbar:Item href="/termine" icon="calendar-today" current="true">Terminvereinbarung</twig:Navbar:Item>
+    <twig:Navbar:Item href="/formulare">Formulare</twig:Navbar:Item>
+</twig:Navbar>

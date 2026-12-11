@@ -45,6 +45,9 @@ For component usage examples, see every components' examples folder.
 ### Forms
 `Text` · `Email` · `Tel` · `Url` · `Number` · `Password` · `Date` · `Textarea` · `Select` · `Checkbox` · `Radio` · `File` · `Fieldset` · `InputGroup` (`InputGroup:Text`)
 
+### Header & navigation
+`Header` (the page header frame — KERN defines the layout inside it as a recipe of utility classes, not as fixed slots; see the component's example) · `Navbar` (`Navbar:Item`)
+
 ### Government header
 `Kopfzeile` (rendered via the KERN `kern-kopfzeile` web component — include its script once per page; see the component's example)
 
@@ -53,5 +56,5 @@ For component usage examples, see every components' examples folder.
 These KERN-UX components are marked "in Bearbeitung" (under development) upstream or are not published as open source, so they are intentionally not part of this kit yet:
 
 - **Tabs**, **Notification Banner**, **Search** — under development in KERN-UX 2.10.
-- **Header**, **Navbar**, **Offcanvas**, **Menubar** — published in KERN-UX 2.10, not ported to this kit yet.
+- **Offcanvas**, **Menubar** — published in KERN-UX 2.10, not ported to this kit yet.
 - **Bildwortmarke** — a sovereign emblem that KERN does not publish under an open-source license or as source code.
